@@ -1,0 +1,12 @@
+# Los datos y los resultados no se suben nunca
+*.csv
+!ejemplo/plantilla_exportacion.csv
+*.xls
+*.xlsx
+!tablas/Grupos_sexo_edad_hemograma.xlsx
+!tablas/Tabla_VB_IRB.xlsx
+*.pdf
+*.RData
+*.rds
+.Rhistory
+.Rproj.user/
