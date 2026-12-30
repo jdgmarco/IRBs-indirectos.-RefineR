@@ -5,13 +5,13 @@ Script de R para calcular los intervalos de referencia biológicos del hemograma
 ## Criterios
 
 **Se incluye**
-- Peticiones de Atención Primaria (procedencias que empiezan por "CAP")
+- Peticiones de Atención Primaria (procedencias que empiezan por "CAP"), también las de las matronas
 - Todas las edades y los dos sexos
 - Un resultado por paciente y prueba, el primero del periodo
 
 **Se excluye**
 - Servicios de Hematología y Oncología
-- Peticiones urgentes. La extracción no trae ese dato, así que de momento no se filtra
+- Peticiones urgentes. La extracción no trae ese dato, así que el script no puede quitarlas. Si ya viene sin urgentes no hay que hacer nada. Si no, se añade esa columna a la extracción y se pone su nombre en `COL_URGENTE`
 - Resultados no numéricos y los que no tienen sexo o edad
 
 **Cálculo**
@@ -60,8 +60,9 @@ Si se puede, es mejor sacar la extracción solo con estas columnas. No hacen fal
 
 ## Cosas a tener en cuenta
 
-- **La versión de refineR tiene que ser la misma en los dos hospitales.** El script pide la 2.0.0 y se para si hay otra. La 2.0.1 salió el 21 de diciembre de 2026 y cambia una parte del cálculo (la estimación del redondeo de los datos).
-- **Sexo.** "M" se lee como mujer y "H" como hombre. Si aparece algún valor que no conoce, por ejemplo "F", el script se para.
+- **Versión de refineR.** El script pide la 2.0.0 y se para si hay otra, para que no haya dudas al comparar. El motor de cálculo de la 1.6.2 y la 2.0.0 es el mismo, así que los resultados se pueden comparar con los que se hayan hecho con cualquiera de las dos. La 2.0.1, de diciembre de 2026, cambia la forma de estimar el redondeo de los datos.
+- **Centros y servicios.** En la vista previa hay que mirar que estén todos los centros de Atención Primaria y cuántas peticiones son de matronas, porque el embarazo cambia el hemograma. Si fueran muchas, hay que decidirlo igual para los dos hospitales.
+- **Sexo.** "M" se lee como mujer y "H" como hombre. Hay que confirmar que en la extracción es así. Si aparece algún valor que no conoce, por ejemplo "F", el script se para.
 - **Fechas.** El script detecta solo si vienen como día/mes o mes/día. Si hay mezcla se para.
 - **RDW.** Se usa el RDW-CV, que va en % como en La Paz.
 - **Las columnas "Teorico" del resultado comparan con los intervalos en uso en La Paz**, no con los de San Juan.
